@@ -20,13 +20,15 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .word{position:absolute;font-style:italic;font-weight:600;color:rgba(201,164,92,.055);white-space:nowrap;line-height:1;pointer-events:none;transform-origin:0 0}
 .f{position:absolute;width:1920px;height:1080px;transform-origin:50% 50%;box-shadow:0 60px 160px rgba(0,0,0,.7);outline:4px solid rgba(201,164,92,.55);outline-offset:18px}
+.f .ph{position:absolute;inset:0;overflow:hidden}
 .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .f .veil{position:absolute;inset:0;padding:120px 128px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(8,10,16,.95) 0%,rgba(8,10,16,.86) 32%,rgba(8,10,16,.45) 58%,rgba(8,10,16,.05) 80%);transition:opacity 1.2s}
 .f .dim{position:absolute;inset:0;background:#05070b;opacity:.55;transition:opacity 1.4s}
 .f.on .dim,.ov .f .dim{opacity:0}
 .ov .f{cursor:zoom-in}
 .f:not(.on) .veil{opacity:0;transition:opacity .5s}
-.f .lab{position:absolute;left:0;top:-120px;font:600 60px/1 Inter,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+.f.on .lab{opacity:0}
+.f .lab{transition:opacity .8s;position:absolute;left:0;top:-120px;font:600 60px/1 Inter,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 .eb{font:600 24px/1 Inter,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 40px}
 .f h1{font-size:168px;font-weight:500;line-height:.95;margin:0;color:var(--ink)}
 .f h2{font-size:104px;font-weight:500;line-height:1;margin:0;color:var(--ink)}
@@ -138,7 +140,7 @@ const stage=document.getElementById('stage'),world=document.getElementById('worl
 WORDS.forEach(([t,x,y,fs,r])=>{const d=document.createElement('div');d.className='word';d.textContent=t;Object.assign(d.style,{left:x+'px',top:y+'px',fontSize:fs+'px',transform:`rotate(${r}deg)`});world.appendChild(d)});
 let pd='';F.forEach((f,i)=>{if(!i){pd=`M${f.x} ${f.y}`;return}const p=F[i-1],mx=(p.x+f.x)/2+(i%2?600:-600),my=(p.y+f.y)/2+(i%2?-500:500);pd+=` Q${mx} ${my} ${f.x} ${f.y}`});
 svg.innerHTML=`<path d="${pd}" fill="none" stroke="rgba(201,164,92,.28)" stroke-width="6" stroke-dasharray="4 26" stroke-linecap="round"/>`+Array.from({length:160},()=>`<circle cx="${(Math.random()*12000-2500)|0}" cy="${(Math.random()*10000-2500)|0}" r="${(Math.random()*5+2).toFixed(1)}" fill="#efe6d2" opacity="${(Math.random()*.35+.08).toFixed(2)}"/>`).join('');
-const els=F.map((f,i)=>{const d=document.createElement('div');d.className='f';Object.assign(d.style,{left:f.x-960+'px',top:f.y-540+'px',transform:`rotate(${f.r}deg) scale(${f.s})`});d.innerHTML=`<img src="images/${f.img}.jpg" alt="${f.alt}"><div class="dim"></div><div class="veil">${f.html}</div><div class="lab">${f.lab}</div>`;d.addEventListener('click',e=>{if(cur!==i){e.stopPropagation();go(i)}});world.appendChild(d);return d});
+const els=F.map((f,i)=>{const d=document.createElement('div');d.className='f';Object.assign(d.style,{left:f.x-960+'px',top:f.y-540+'px',transform:`rotate(${f.r}deg) scale(${f.s})`});d.innerHTML=`<div class="ph"><img src="images/${f.img}.jpg" alt="${f.alt}"></div><div class="dim"></div><div class="veil">${f.html}</div><div class="lab">${f.lab}</div>`;d.addEventListener('click',e=>{if(cur!==i){e.stopPropagation();go(i)}});world.appendChild(d);return d});
 const dots=document.getElementById('dots');
 const N=F.length+1;
 for(let i=0;i<N;i++){const s=document.createElement('span');s.title=i<F.length?F[i].lab:'Весь путь';s.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(s)}
