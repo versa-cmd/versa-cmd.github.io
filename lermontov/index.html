@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 .f .ph{position:absolute;inset:0;overflow:hidden}
 .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .f .veil{position:absolute;inset:0;padding:120px 128px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(8,10,16,.95) 0%,rgba(8,10,16,.86) 32%,rgba(8,10,16,.45) 58%,rgba(8,10,16,.05) 80%);transition:opacity 1.2s}
-.f .dim{position:absolute;inset:0;background:#05070b;opacity:.55;transition:opacity 1.4s}
+.f .dim{position:absolute;inset:0;background:#05070b;opacity:.55;transition:opacity .9s}
 .f.on .dim,.ov .f .dim{opacity:0}
 .ov .f{cursor:zoom-in}
 .f:not(.on) .veil{opacity:0;transition:opacity .5s}
@@ -48,10 +48,11 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 .r{opacity:0}
 .on .r{animation:ink 1.6s cubic-bezier(.2,.6,.2,1) both;animation-delay:calc(var(--i,0)*.4s + 1.1s)}
 .on .orn.r{animation-name:pen}
-.on img{animation:breathe 14s ease-out both}
+.f img{transform:scale(1.05)}
+.on img{animation:breathe 5s cubic-bezier(.2,.6,.2,1) both}
 @keyframes ink{from{opacity:0;filter:blur(16px);transform:translateY(22px)}to{opacity:1;filter:none;transform:none}}
 @keyframes pen{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
-@keyframes breathe{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes breathe{from{transform:scale(1.13)}to{transform:scale(1.05)}}
 #hud{position:fixed;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:14px;font:500 13px Inter,Arial,sans-serif;color:#b9ab8c;pointer-events:none}
 #hud button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.45);background:rgba(8,10,16,.55);color:var(--gold2);font-size:18px;cursor:pointer}
 #hud button:focus-visible{outline:2px solid var(--gold2)}
