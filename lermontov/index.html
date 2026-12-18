@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="pre">
 <style>
 #stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#121a2a 0%,#0a0e16 55%,#05070b 100%);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #bg{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -54,25 +54,27 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 @keyframes ink{from{opacity:0;filter:blur(16px);transform:translateY(22px)}to{opacity:1;filter:none;transform:none}}
 @keyframes pen{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
 @keyframes breathe{from{transform:scale(1.13)}to{transform:scale(1.05)}}
-.port .f{width:1080px;height:1920px}
-.port .f .ph{bottom:38%}
-.port .f img{object-position:var(--op,70%) 50%}
-.port .f .veil{justify-content:flex-end;padding:80px 76px 190px;background:linear-gradient(180deg,rgba(8,10,16,0) 0%,rgba(8,10,16,.15) 34%,rgba(8,10,16,.88) 54%,rgba(8,10,16,.97) 66%,#080a10 100%)}
-.port .f .eb{font-size:30px;margin-bottom:32px}
-.port .f h1{font-size:150px}
-.port .f h2{font-size:100px;width:auto!important}
-.port .f p{font-size:46px}
-.port .f .sub{font-size:54px!important;width:auto!important}
-.port .f .verse{font-size:54px!important;width:auto!important}
-.port .f .w,.port .tags,.port .chain{width:auto!important}
-.port .f .tag .k{font-size:44px;width:330px}
-.port .f .tag .v{font-size:42px}
-.port .f .attr{font-size:28px}
-.port .chain{font-size:50px}
-.port .f .lab{font-size:72px;top:-130px}
 @media (hover:none){.on .r{animation-name:inkm}}
 .lite .on .r{animation-name:inkm}
 @keyframes inkm{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rot #app{position:fixed;left:0;top:0;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+#app{position:fixed;inset:0;overflow:hidden}
+#app #stage,#app #hud,#app #tip{position:absolute}
+#hud{transition:opacity .8s}
+.pre #hud{opacity:0;pointer-events:none}.pre #hud *{pointer-events:none}
+#start,#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;transition:opacity 1s}
+#start{background:radial-gradient(ellipse at 50% 50%,rgba(6,8,13,.55) 0%,rgba(6,8,13,.82) 70%);cursor:pointer}
+body:not(.pre) #start{opacity:0;pointer-events:none}
+#play{width:112px;height:112px;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(8,10,16,.55);color:var(--gold2);font-size:34px;cursor:pointer;display:grid;place-items:center;padding-left:8px;animation:pulse 2.6s ease-in-out infinite;touch-action:manipulation}
+#play:focus-visible{outline:2px solid var(--gold2);outline-offset:6px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,164,92,.35)}50%{box-shadow:0 0 0 18px rgba(201,164,92,0)}}
+#start .t{font:600 15px/1 Inter,Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+#start h1{font-weight:500;font-size:clamp(44px,7vw,96px);line-height:1;margin:0;color:var(--ink)}
+#start .s{font-style:italic;font-size:clamp(20px,2.4vw,30px);color:#E3D6BD;margin:-12px 0 12px}
+#end{pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(6,8,13,.78) 0%,rgba(6,8,13,.35) 60%,rgba(6,8,13,0) 80%)}
+.fin #end{opacity:1}
+#end p{margin:0;font-style:italic;font-weight:500;font-size:clamp(44px,7.5vw,112px);line-height:1;color:var(--ink);text-shadow:0 4px 40px #05070b}
+#end i{display:block;width:140px;border-top:2px solid var(--gold);margin:0 auto}
 #hud{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:14px;font:500 13px Inter,Arial,sans-serif;color:#b9ab8c;pointer-events:none}
 #hud button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.45);background:rgba(8,10,16,.55);color:var(--gold2);font-size:18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #hud button:focus-visible{outline:2px solid var(--gold2)}
@@ -81,9 +83,12 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 #dots span.a{background:var(--gold2);transform:scale(1.5)}
 #tip{position:fixed;right:22px;top:18px;font:500 13px Inter,Arial,sans-serif;color:rgba(224,214,194,.55);transition:opacity 1s}
 </style>
-<div id="stage"><canvas id="bg"></canvas></div>
+<div id="app"><div id="stage"><canvas id="bg"></canvas></div>
 <div id="tip"></div>
 <div id="hud"><button id="prev" aria-label="Назад">←</button><div id="dots"></div><button id="next" aria-label="Вперёд">→</button></div>
+<div id="end"><i></i><p>Спасибо за внимание</p><i></i></div>
+<div id="start"><p class="t">Литературный проект</p><h1>Одиночество</h1><p class="s">в творчестве М.&nbsp;Ю.&nbsp;Лермонтова</p><button id="play" aria-label="Начать презентацию">▶</button><p class="t">Начать презентацию</p></div>
+</div>
 
 <script>
 {
@@ -152,8 +157,7 @@ const F=[
 <p class="verse r" style="--i:1;font-size:44px;color:#E3D6BD">А он, мятежный, просит бури,</p>
 <p class="verse r" style="--i:2;font-size:44px;color:#E3D6BD">Как будто в бурях есть покой!</p>
 <div class="orn r" style="--i:3"></div>
-<h2 class="r" style="--i:4;font-size:80px;line-height:1.08;width:1000px">Можно ли быть по-настоящему свободным, если свобода обрекает на одиночество?</h2>
-<p class="attr r" style="--i:6;margin-top:56px">Спасибо за внимание</p>`}
+<h2 class="r" style="--i:4;font-size:80px;line-height:1.08;width:1000px">Можно ли быть по-настоящему свободным, если свобода обрекает на одиночество?</h2>`}
 ];
 const WORDS=[['одиночество',-1400,1500,700,-4],['парус',3700,-2300,520,6],['буря',6900,1700,600,-6],['поколенье',-900,6900,560,3],['свобода',5200,7300,520,-3],['Печорин',3200,4300,420,8]];
 const stage=document.getElementById('stage'),cv=document.getElementById('bg'),cx=cv.getContext('2d');
@@ -163,7 +167,8 @@ const els=F.map((f,i)=>{const d=document.createElement('div');d.className='f';d.
 const dots=document.getElementById('dots'),N=F.length+1;
 for(let i=0;i<N;i++){const s=document.createElement('span');s.title=i<F.length?F[i].lab:'Весь путь';s.onclick=e=>{e.stopPropagation();go(i)};dots.appendChild(s)}
 let FW=1920,FH=1080,W=innerWidth,H=innerHeight,DPR=1;
-function layout(){W=innerWidth;H=innerHeight;const Pt=H>W*1.1;document.body.classList.toggle('port',Pt);FW=Pt?1080:1920;FH=Pt?1920:1080;DPR=Math.min(devicePixelRatio||1,lite?1:1.5);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
+const app=document.getElementById('app');let rot=false;
+function layout(){rot=innerHeight>innerWidth*1.1;document.body.classList.toggle('rot',rot);W=rot?innerHeight:innerWidth;H=rot?innerWidth:innerHeight;app.style.width=rot?W+'px':'';app.style.height=rot?H+'px':'';DPR=Math.min(devicePixelRatio||1,lite?1:1.5);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=-1,camNow=null,raf=0,lite=false,flying=false;
 function setLite(){lite=true;document.body.classList.add('lite');layout();draw(camNow)}
@@ -188,7 +193,9 @@ function draw(c){
 }
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function go(i){
+  if(document.body.classList.contains('pre'))return start();
   i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+  document.body.classList.remove('fin');
   const A=camNow||cam(N-1),B=cam(i);
   els.forEach(e=>e.classList.remove('on'));
   const dist=Math.hypot(B.x-A.x,B.y-A.y),mz=Math.min(A.z,B.z,W/(dist+2600))*.9;
@@ -204,11 +211,16 @@ function go(i){
       // drop the moving-layer hint so the browser redraws text and pictures sharp at rest
       els.forEach(e=>e.classList.remove('fly'));
       if(i<F.length&&cur===i)els[i].classList.add('on');
+      document.body.classList.toggle('fin',cur===N-1);
       if(!lite&&dur&&frames*1000/dur<40)setLite()}};
   raf=requestAnimationFrame(step);
   stage.classList.toggle('ov',i===N-1);
   [...dots.children].forEach((d,k)=>d.classList.toggle('a',k===i));
 }
+function start(){if(!document.body.classList.contains('pre'))return;document.body.classList.remove('pre');
+  const r=document.documentElement;try{const p=r.requestFullscreen&&r.requestFullscreen();p&&p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}catch(e){}
+  setTimeout(()=>go(0),250)}
+document.getElementById('start').addEventListener('click',start);
 stage.addEventListener('click',()=>go(cur+1));
 document.getElementById('next').onclick=e=>{e.stopPropagation();go(cur+1)};
 document.getElementById('prev').onclick=e=>{e.stopPropagation();go(cur-1)};
@@ -218,14 +230,13 @@ addEventListener('keydown',e=>{
   else if(e.key==='Home')go(0);else if(['End','o','O','щ','Щ'].includes(e.key))go(N-1);
   else if(['f','F','а','А'].includes(e.key)){const r=document.documentElement;(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen?.())?.catch?.(()=>{})}
 });
-let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
-addEventListener('resize',()=>{layout();if(cur<0)return;cancelAnimationFrame(raf);flying=false;els.forEach(e=>e.classList.remove('fly'));camNow=cam(cur);draw(camNow);if(cur<F.length)els[cur].classList.add('on')});
+let tx=null,ty=0;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx==null)return;const dx=rot?e.changedTouches[0].clientY-ty:e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
+addEventListener('resize',()=>{layout();if(cur<0){camNow=cam(N-1);draw(camNow);return}cancelAnimationFrame(raf);flying=false;els.forEach(e=>e.classList.remove('fly'));camNow=cam(cur);draw(camNow);if(cur<F.length&&cur>=0)els[cur].classList.add('on')});
 document.fonts&&document.fonts.ready.then(()=>{if(!flying&&camNow)draw(camNow)});
 const tip=document.getElementById('tip');tip.textContent=matchMedia('(hover:none)').matches?'Свайп или тап — листать':'← → или клик — листать · F — во весь экран · O — весь путь';setTimeout(()=>tip.style.opacity=0,7000);
 camNow=cam(N-1);draw(camNow);
-[...dots.children][N-1].classList.add('a');stage.classList.add('ov');
-setTimeout(()=>go(0),reduce?0:1400);
+stage.classList.add('ov');
 }
 </script>
 </body>
