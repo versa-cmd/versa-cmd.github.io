@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 #stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#121a2a 0%,#0a0e16 55%,#05070b 100%);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .word{position:absolute;font-style:italic;font-weight:600;color:rgba(201,164,92,.055);white-space:nowrap;line-height:1;pointer-events:none;transform-origin:0 0}
-.f{position:absolute;width:1920px;height:1080px;transform-origin:50% 50%;box-shadow:0 40px 90px rgba(0,0,0,.6);outline:4px solid rgba(201,164,92,.55);outline-offset:18px}
+.f{position:absolute;width:1920px;height:1080px;transform-origin:50% 50%;outline:4px solid rgba(201,164,92,.55);outline-offset:18px}
 .f .ph{position:absolute;inset:0;overflow:hidden}
 .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .f .veil{position:absolute;inset:0;padding:120px 128px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(8,10,16,.95) 0%,rgba(8,10,16,.86) 32%,rgba(8,10,16,.45) 58%,rgba(8,10,16,.05) 80%);transition:opacity 1.2s}
@@ -69,7 +69,9 @@ html,body{margin:0;height:100%;background:#06080d;overflow:hidden;font-family:'C
 .port .f .attr{font-size:28px}
 .port .chain{font-size:50px}
 .port .f .lab{font-size:72px;top:-130px}
-@media (hover:none){.on .r{animation-name:inkm}.f{box-shadow:0 30px 60px rgba(0,0,0,.55)}}
+@media (hover:none){.on .r{animation-name:inkm}}
+.lite .on .r{animation-name:inkm}
+.lite .word,.lite #path{display:none}
 @keyframes inkm{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 #hud{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:14px;font:500 13px Inter,Arial,sans-serif;color:#b9ab8c;pointer-events:none}
 #hud button{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.45);background:rgba(8,10,16,.55);color:var(--gold2);font-size:18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -171,7 +173,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function bbox(){let a=1e9,b=1e9,c=-1e9,d=-1e9;F.forEach(f=>{const w=(FW/2+80)*f.s,h=(FH/2+80)*f.s;a=Math.min(a,f.x-w);b=Math.min(b,f.y-h);c=Math.max(c,f.x+w);d=Math.max(d,f.y+h)});return{x:(a+c)/2,y:(b+d)/2,w:c-a,h:d-b}}
 function cam(i){const W=innerWidth,H=innerHeight;if(i>=F.length){const b=bbox();b.h+=FH*.4;return{x:b.x,y:b.y,r:0,z:Math.min(W/b.w,H/b.h)*.86}}const f=F[i];return{x:f.x,y:f.y,r:f.r,z:Math.min(W/FW,H/FH)*.94/f.s}}
 const T=c=>`translate(${innerWidth/2}px,${innerHeight/2}px) scale(${c.z}) rotate(${-c.r}deg) translate(${-c.x}px,${-c.y}px)`;
-let cur=-1,camNow=null,anim=null;
+let cur=-1,camNow=null,anim=null,slow=0,lite=false;
+function setLite(){lite=true;document.body.classList.add('lite')}
+if((navigator.hardwareConcurrency||8)<=2||(navigator.deviceMemory||8)<=2)setLite();
 function go(i){
   i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
   const to=cam(i),from=camNow||cam(N-1);
@@ -182,6 +186,7 @@ function go(i){
   const dur=reduce?1:2600;
   anim=world.animate([{transform:T(from)},{transform:T(mid),offset:.48},{transform:T(to)}],{duration:dur,easing:'cubic-bezier(.62,0,.32,1)',fill:'forwards'});
   world.style.transform=T(to);camNow=to;cur=i;
+  if(!lite&&!reduce){let n=0,t0=performance.now();const tick=t=>{n++;if(t-t0<dur)requestAnimationFrame(tick);else{const fps=n*1000/(t-t0);if(fps<40&&++slow>=1)setLite()}};requestAnimationFrame(tick)}
   if(i<F.length)setTimeout(()=>{if(cur===i)els[i].classList.add('on')},reduce?0:dur*.55);
   stage.classList.toggle('ov',i===N-1);
   [...dots.children].forEach((d,k)=>d.classList.toggle('a',k===i));
